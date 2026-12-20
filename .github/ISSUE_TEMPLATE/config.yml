@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Hilfe und Fragen / Help
+    url: https://sped-hub.com
+    about: Für Fragen zur Nutzung bitte den Support im Portal nutzen.
+  - name: Sicherheitsproblem / Security issue
+    url: https://github.com/sped-hub/SpedHub/security/advisories/new
+    about: Bitte privat melden, nicht als öffentliches Issue.
