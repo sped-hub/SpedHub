@@ -39,7 +39,7 @@ Wir wollen, dass du genau weißt, was auf deinem Rechner passiert.
 |---|---|---|---|
 | SpedHub-Client | Installationsordner | immer | Die Desktop-App. Sie zeigt das Portal, erfasst Touren und schickt sie an den SpedHub-Server (sped-hub.com). Von dort kommen auch die Updates. |
 | `spedhub-telemetry.dll` | `<Spiel>\bin\win_x64\plugins` | immer | Telemetrie-Plugin über die offizielle Telemetrie-Schnittstelle von SCS: Geschwindigkeit, Auftrag, Position, Schaden. Es gibt die Daten nur an den Client auf deinem PC weiter. |
-| SpedHub Cockpit: `spedhubcp.exe`, `spedhubcp.dll` | Installationsordner (immer dabei), Plugin-Ordner (nur wenn du das **Cockpit (Beta)** einschaltest) | läuft nur, wenn du das Cockpit einschaltest | Zeigt einen Bildschirm im Fahrerhaus. `spedhubcp.exe` zeichnet ihn, mit Karte und, wenn du willst, Musik und Videos aus dem Internet. `spedhubcp.dll` bringt das Bild ins Spiel: Sie klinkt sich dafür in die Grafikausgabe ein und nimmt Mausklicks entgegen. Beruht auf [WestPlay](https://github.com/enes-less/WestPlay), siehe [cockpit/](cockpit/). |
+| SpedHub Cockpit: `spedhubcp.exe`, `spedhubcp.dll` | Benutzerdaten-Ordner von SpedHub und Plugin-Ordner | nur wenn du das **Cockpit (Beta)** einschaltest: Erst dann lädt der Client es vom SpedHub-Server, mit Prüfsummen-Kontrolle. Schaltest du es aus, entfernt SpedHub das Plugin wieder aus dem Spiel. | Zeigt einen Bildschirm im Fahrerhaus. `spedhubcp.exe` zeichnet ihn, mit Karte und, wenn du willst, Musik und Videos aus dem Internet. `spedhubcp.dll` bringt das Bild ins Spiel: Sie klinkt sich dafür in die Grafikausgabe ein und nimmt Mausklicks entgegen. Beruht auf [WestPlay](https://github.com/enes-less/WestPlay), siehe [cockpit/](cockpit/). |
 
 Die Plugins im Spiel (`spedhub-telemetry.dll`, `spedhubcp.dll`) verbinden sich nur mit Programmen **auf deinem eigenen PC** (127.0.0.1), nicht mit dem Internet.
 
@@ -50,7 +50,7 @@ Manche Virenscanner, zum Beispiel Norton, melden einzelne SpedHub-Dateien mit ei
 Was du tun kannst:
 - Prüfe die Prüfsumme deiner Setup-Datei, siehe oben.
 - Melde es uns, siehe [SECURITY.md](SECURITY.md). Wir reichen die Datei beim Hersteller als Fehlalarm ein.
-- Nutzt du das Cockpit nicht, kannst du die Datei in der Quarantäne lassen. Touren, Abrechnung und alles andere funktionieren ohne sie.
+- Seit Client 1.7.45 ist das Cockpit nicht mehr im Installer. Es wird nur geladen, wenn du es einschaltest. Nutzt du es nicht, kommt die Datei gar nicht erst auf deinen PC.
 
 Wir empfehlen nicht, den Virenscanner abzuschalten.
 
@@ -88,13 +88,13 @@ Get `SpedHub-Setup.exe` from the [latest release](https://github.com/sped-hub/Sp
 |---|---|---|---|
 | SpedHub client | install folder | always | The desktop app. It shows the portal, records jobs and sends them to the SpedHub server (sped-hub.com), which also delivers updates. |
 | `spedhub-telemetry.dll` | `<game>\bin\win_x64\plugins` | always | Telemetry plugin using SCS's official telemetry interface (speed, job, position, damage). It passes data only to the client on your PC. |
-| SpedHub Cockpit: `spedhubcp.exe`, `spedhubcp.dll` | install folder (always shipped), plugins folder (only if you turn on **Cockpit (Beta)**) | runs only if you turn on the Cockpit | Shows a screen in the cab. `spedhubcp.exe` draws it, with a map and, if you like, music and videos from the internet. `spedhubcp.dll` puts the picture into the game: it hooks into the graphics output and handles mouse input. Based on [WestPlay](https://github.com/enes-less/WestPlay), see [cockpit/](cockpit/). |
+| SpedHub Cockpit: `spedhubcp.exe`, `spedhubcp.dll` | SpedHub user data folder and plugins folder | only if you turn on **Cockpit (Beta)**: only then does the client download it from the SpedHub server, with checksum verification. Turning it off removes the plugin from the game again. | Shows a screen in the cab. `spedhubcp.exe` draws it, with a map and, if you like, music and videos from the internet. `spedhubcp.dll` puts the picture into the game: it hooks into the graphics output and handles mouse input. Based on [WestPlay](https://github.com/enes-less/WestPlay), see [cockpit/](cockpit/). |
 
 The in-game plugins (`spedhub-telemetry.dll`, `spedhubcp.dll`) connect only to programs **on your own PC** (127.0.0.1), not to the internet.
 
 ### Antivirus warnings
 
-Some antivirus products (for example Norton) flag individual SpedHub files with a **generic detection** (`…-gen`), mostly the Cockpit plugin. It hooks into the game's graphics to draw the in-cab screen, and new builds are not yet known to the scanner. Please verify the installer checksum and report it to us ([SECURITY.md](SECURITY.md)). We submit such files to the vendor as false positives. If you don't use the Cockpit, you can leave the file in quarantine: everything else works without it.
+Some antivirus products (for example Norton) flag individual SpedHub files with a **generic detection** (`…-gen`), mostly the Cockpit plugin. It hooks into the game's graphics to draw the in-cab screen, and new builds are not yet known to the scanner. Please verify the installer checksum and report it to us ([SECURITY.md](SECURITY.md)). We submit such files to the vendor as false positives. Since client 1.7.45 the Cockpit is no longer part of the installer: it is only downloaded when you turn it on.
 
 ### License
 
